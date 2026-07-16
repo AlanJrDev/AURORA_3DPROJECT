@@ -1,0 +1,1 @@
+{"name":"project-aurora","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build","preview":"vite preview"},"dependencies":{"@splinetool/viewer":"^1.12.98","gsap":"^3.12.5","lenis":"^1.1.14","three":"^0.170.0"},"devDependencies":{"vite":"^5.4.0"}}

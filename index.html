@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Project Aurora — a cinematic motion experience. Design that moves the future." />
+  <title>Project Aurora — Design That Moves The Future</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/svg+xml" href="./assets/aurora-favicon.svg" />
+</head>
+<body>
+  <!-- Custom cursor (visual layer over real focus states) -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Loading screen — real asset-load progress mapped to the count -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__bar"><span></span></div>
+      <div class="loader__count">0</div>
+    </div>
+  </div>
+
+  <!-- Grain overlay — fixed full-screen, very low opacity -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Navigation — hidden on scroll down, returns on scroll up -->
+  <header id="nav">
+    <a class="nav__brand" href="#hero" data-magnetic>AURORA</a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#work" data-magnetic>Work</a>
+      <a href="#features" data-magnetic>Studio</a>
+      <a href="#contact" data-magnetic>Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" aria-label="Project Aurora experience">
+    <!-- ============================ SECTION 01 — HERO ============================ -->
+    <section id="hero" class="section section--hero" data-section data-bg="#000000" data-accent="#00d4ff">
+      <div class="hero__bg" aria-hidden="true">
+        <video
+          id="hero-video"
+          class="hero__video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster=""
+        >
+          <source src="./assets/Leve_natural_flores_ipe_brisa_202607100545.mp4" type="video/mp4" />
+        </video>
+        <div class="hero__overlay"></div>
+        <div class="hero__noise"></div>
+        <div class="hero__vignette"></div>
+        <canvas id="hero-particles" class="hero__particles" aria-hidden="true"></canvas>
+        <canvas id="hero-spline" class="hero__spline-canvas" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__kicker">an aurora studio production</p>
+        <h1 class="hero__title" aria-label="Design That Moves The Future">
+          <span class="word" data-word="DESIGN" data-reveal-style="crack"><span class="word__inner">DESIGN</span></span>
+          <span class="word" data-word="THAT" data-reveal-style="horizontal"><span class="word__inner">THAT</span></span>
+          <span class="word" data-word="MOVES" data-reveal-style="explode"><span class="word__inner">MOVES</span></span>
+          <span class="word" data-word="THE&nbsp;FUTURE" data-reveal-style="draw"><span class="word__inner">THE FUTURE</span></span>
+        </h1>
+        <div class="hero__cta">
+          <a href="#work" class="btn btn--primary" data-magnetic data-cursor="enter">Enter the experience</a>
+          <a href="#contact" class="btn btn--ghost" data-magnetic>Talk to the studio</a>
+        </div>
+      </div>
+
+      <div class="hero__scroll-indicator" aria-hidden="true">
+        <span>scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ============================ SECTION 02 — HORIZONTAL GALLERY ============================ -->
+    <section id="work" class="section section--gallery" data-section data-bg="#08080c" data-accent="#8b5cf6">
+      <div class="gallery__bg-gradient" aria-hidden="true"></div>
+      <div class="gallery__intro">
+        <p class="section-kicker">selected work</p>
+        <h2 class="section-title">Six shots from <span class="accent">the cutting room</span></h2>
+        <p class="section-copy">Scroll sideways through a living reel. Each card is a frame from a real launch we shipped — parts left untouched, parts re-cut for the web. Colour shifts with the story so the room never feels like a static gallery wall.</p>
+        <p class="section-copy section-copy--tight">We design for the moment someone screenshots a single beat and forwards it. That is the brief: work that holds attention long enough to become the proof itself.</p>
+      </div>
+
+      <div class="gallery__track" id="gallery-track">
+        <article class="card glass-card" data-cursor="view" data-tilt>
+          <div class="card__media">
+            <div class="card__media-fallback" data-tilt-parallax="0.3">01</div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Quantum Drift</h3>
+            <p class="card__text">A WebGL configurator for a watch brand that wanted to feel like a particle accelerator — not a product catalogue. Materials, depth, and time as the sales surface.</p>
+            <ul class="card__tags"><li>Three.js</li><li>GLSL</li><li>GSAP</li></ul>
+          </div>
+        </article>
+        <article class="card glass-card" data-cursor="view" data-tilt>
+          <div class="card__media">
+            <div class="card__media-fallback" data-tilt-parallax="0.3">02</div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Atlas Bloom</h3>
+            <p class="card__text">Generative geography for a sapphire mine. Real-time geological patience as a marketing surface — slow, luminous, and impossible to confuse with stock terrain.</p>
+            <ul class="card__tags"><li>WebGPU</li><li>React</li></ul>
+          </div>
+        </article>
+        <article class="card glass-card" data-cursor="view" data-tilt>
+          <div class="card__media">
+            <div class="card__media-fallback" data-tilt-parallax="0.3">03</div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Cinder Theatre</h3>
+            <p class="card__text">A film studio launch where the scroll is the dolly track. Frame-sequence canvas scrub at 90fps — the page becomes the cut.</p>
+            <ul class="card__tags"><li>Canvas</li><li>ScrollTrigger</li></ul>
+          </div>
+        </article>
+        <article class="card glass-card" data-cursor="view" data-tilt>
+          <div class="card__media">
+            <div class="card__media-fallback" data-tilt-parallax="0.3">04</div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Voltaic Pulse</h3>
+            <p class="card__text">An electric-motor launch told through a scroll-linked 3D coil. The closer the visitor got, the slower it spun — tension as product language.</p>
+            <ul class="card__tags"><li>R3F</li><li>drei</li></ul>
+          </div>
+        </article>
+        <article class="card glass-card" data-cursor="view" data-tilt>
+          <div class="card__media">
+            <div class="card__media-fallback" data-tilt-parallax="0.3">05</div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Northern Pull</h3>
+            <p class="card__text">Scroll-driven aurora shader for outdoor wearables. The cold sold the coat better than any lifestyle caption ever could.</p>
+            <ul class="card__tags"><li>Shader</li><li>Lenis</li></ul>
+          </div>
+        </article>
+        <article class="card glass-card" data-cursor="view" data-tilt>
+          <div class="card__media">
+            <div class="card__media-fallback" data-tilt-parallax="0.3">06</div>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Echo Cipher</h3>
+            <p class="card__text">A privacy company's site where every shadow was a real depth buffer. We never once said “encryption” — the craft made the promise.</p>
+            <ul class="card__tags"><li>Three.js</li><li>Custom</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================ SECTION 03 — TYPOGRAPHY EXPERIENCE ============================ -->
+    <section id="kinetic" class="section section--kinetic" data-section data-bg="#000000" data-accent="#ff2d92">
+      <canvas id="kinetic-bg" class="kinetic__bg" aria-hidden="true"></canvas>
+
+      <p class="kinetic__kicker">kinetic typography</p>
+      <div class="kinetic__stage" aria-label="Motion language: words that move">
+        <h2 class="kinetic__word" data-kinetic="MOTION">MOTION</h2>
+        <h2 class="kinetic__word" data-kinetic="MOMENTUM">MOMENTUM</h2>
+        <h2 class="kinetic__word" data-kinetic="RHYTHM">RHYTHM</h2>
+        <h2 class="kinetic__word" data-kinetic="VOICE">VOICE</h2>
+        <h2 class="kinetic__word" data-kinetic="SILENCE">SILENCE</h2>
+        <h2 class="kinetic__word" data-kinetic="PULSE">PULSE</h2>
+        <h2 class="kinetic__word" data-kinetic="TEMPO">TEMPO</h2>
+        <h2 class="kinetic__word" data-kinetic="FLUX">FLUX</h2>
+      </div>
+    </section>
+
+    <!-- ============================ SECTION 04 — FLOATING OBJECTS ============================ -->
+    <section id="objects" class="section section--objects" data-section data-bg="#0c0a14" data-accent="#ff6a3d">
+      <!-- Layer stack (bottom → top): stars · three.js · 2D primitives · copy -->
+      <canvas id="objects-stars" class="objects__stars" aria-hidden="true"></canvas>
+      <canvas id="objects-three" class="objects__three" aria-hidden="true"></canvas>
+      <div class="objects__content text-panel">
+        <p class="section-kicker">zero gravity</p>
+        <h2 class="section-title">Mass floats where <span class="accent">geometry lets it</span>.</h2>
+        <p class="section-copy">A playground without weight. Drag any primitive — it drifts home afterward and settles into a tiny orbit. No gravity, no floor, no impact. Only intention and release.</p>
+        <p class="section-copy section-copy--tight">Behind the shapes: a starfield in three sizes and a Three.js field that answers the mouse. Parallax keeps depth honest — near objects move more, far ones almost stay still.</p>
+        <ul class="section-list">
+          <li>Interactive 2D primitives you can throw and catch</li>
+          <li>Wire solids in Three.js living under the interaction layer</li>
+          <li>Star dust tuned so the sky never competes with the copy</li>
+        </ul>
+      </div>
+      <canvas id="objects-canvas" class="objects__canvas" data-cursor="drag" aria-label="Interactive floating objects — drag to move"></canvas>
+      <div class="objects__legend" aria-hidden="true">
+        <span class="object-label">cube</span>
+        <span class="object-label">sphere</span>
+        <span class="object-label">triangle</span>
+        <span class="object-label">torus</span>
+      </div>
+    </section>
+
+    <!-- ============================ SECTION 05 — COLOR EXPLOSION ============================ -->
+    <section id="color" class="section section--color" data-section data-bg="#0a0420" data-accent="#6366f1">
+      <canvas id="aurora-canvas" class="aurora__canvas" aria-hidden="true"></canvas>
+      <div class="aurora__overlay">
+        <p class="section-kicker">aurora</p>
+        <h2 class="section-title section-title--huge">Color becomes <span class="liquid-accent">the room</span>.</h2>
+        <p class="section-copy section-copy--light aurora__sub">Follow the light — then become it.</p>
+        <p class="section-copy section-copy--light">This is not a background gradient for decoration. It is a full-canvas WebGL field that tilts with scroll and breathes with time — indigo, pink, and cyan mixed like liquid glass.</p>
+        <p class="section-copy section-copy--light section-copy--tight">We use colour the way a DP uses gels: to mark chapters, to hold emotion, to make the next section feel inevitable. When the palette shifts, the story has already moved.</p>
+      </div>
+    </section>
+
+    <!-- ============================ SECTION 06 — INFINITE MARQUEE ============================ -->
+    <section id="marquee" class="section section--marquee" data-section data-bg="#000000" data-accent="#22d3ee">
+      <div class="marquee__intro text-panel text-panel--center">
+        <p class="section-kicker">language in motion</p>
+        <h2 class="section-title">Words that never <span class="accent">stand still</span>.</h2>
+        <p class="section-copy">Type can be a texture. These strips loop forever — seamless, dense, impossible to catch mid-sentence. Scroll faster and they lean; stop and they settle.</p>
+      </div>
+      <div class="marquee" id="marquee-1" aria-hidden="true">
+        <div class="marquee__track">DESIGN&nbsp;·&nbsp;MOTION&nbsp;·&nbsp;TECHNOLOGY&nbsp;·&nbsp;EMOTION&nbsp;·&nbsp;FUTURE&nbsp;·&nbsp;STUDIO&nbsp;·&nbsp;CINEMA&nbsp;·&nbsp;</div>
+        <div class="marquee__track">DESIGN&nbsp;·&nbsp;MOTION&nbsp;·&nbsp;TECHNOLOGY&nbsp;·&nbsp;EMOTION&nbsp;·&nbsp;FUTURE&nbsp;·&nbsp;STUDIO&nbsp;·&nbsp;CINEMA&nbsp;·&nbsp;</div>
+      </div>
+      <div class="marquee marquee--alt" id="marquee-2" aria-hidden="true">
+        <div class="marquee__track">SOFT&nbsp;&&&nbsp;LOUD&nbsp;·&nbsp;PRECISE&nbsp;&&&nbsp;WILD&nbsp;·&nbsp;COLD&nbsp;&&&nbsp;WARM&nbsp;·&nbsp;FRAME&nbsp;&&&nbsp;FLUX&nbsp;·&nbsp;</div>
+        <div class="marquee__track">SOFT&nbsp;&&&nbsp;LOUD&nbsp;·&nbsp;PRECISE&nbsp;&&&nbsp;WILD&nbsp;·&nbsp;COLD&nbsp;&&&nbsp;WARM&nbsp;·&nbsp;FRAME&nbsp;&&&nbsp;FLUX&nbsp;·&nbsp;</div>
+      </div>
+      <p class="marquee__copy">Two opposing currents keep the eye alive: one loud, one ghost. Together they fill the frame so there is never a quiet gap in the ribbon — only continuous voice.</p>
+    </section>
+
+    <!-- ============================ SECTION 07 — FEATURE CARDS ============================ -->
+    <section id="features" class="section section--features" data-section data-bg="#08080c" data-accent="#39ff14">
+      <div class="features__bg-layers" aria-hidden="true">
+        <div class="features__bg-glow"></div>
+      </div>
+      <header class="features__intro">
+        <p class="section-kicker">what we ship</p>
+        <h2 class="section-title">Four things we <span class="accent">never ship without</span>.</h2>
+        <p class="section-copy">Studio craft is not a checklist of libraries. It is a set of non‑negotiables that survive handoff, client review, and the first bad day of production traffic.</p>
+        <p class="section-copy section-copy--tight">If a launch cannot claim these four, it is not ready — no matter how loud the motion looks in a silent capture.</p>
+      </header>
+      <div class="features__grid">
+        <article class="feature-card" data-tilt data-cursor="enter">
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="4"/><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor"/></svg>
+          </div>
+          <h3>Cinematic motion</h3>
+          <p>GSAP timelines that read like a director's edit. One signature moment per page, restrained everywhere else — so the peak actually lands.</p>
+        </article>
+        <article class="feature-card" data-tilt data-cursor="enter">
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M4 16h8m8 0h8M16 4v8m0 8v8" stroke="currentColor" fill="none"/></svg>
+          </div>
+          <h3>Real 3D depth</h3>
+          <p>WebGL scenes where scroll drives the camera. Performance capped for 60fps, with a lighter path on mobile so beauty never becomes battery tax.</p>
+        </article>
+        <article class="feature-card" data-tilt data-cursor="enter">
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M8 24L16 8l8 16" stroke="currentColor" fill="none"/><path d="M16 8v18" stroke="currentColor" fill="none"/></svg>
+          </div>
+          <h3>Honest loading</h3>
+          <p>Real asset-load progress mapped to a number — not a spinner masking an indeterminate wait. Visitors see the work arrive before the story begins.</p>
+        </article>
+        <article class="feature-card" data-tilt data-cursor="enter">
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor"/><path d="M10 14a4 4 0 1 1 8 0M10 22h8" stroke="currentColor" fill="none"/></svg>
+          </div>
+          <h3>Accessible by default</h3>
+          <p>Reduced motion yields a complete, readable page. Keyboard order survives pinned sections. Colour contrast targets WCAG AA on every surface.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================ SECTION 08 — FINAL HERO ============================ -->
+    <section id="contact" class="section section--final" data-section data-bg="#000000" data-accent="#ff2d92">
+      <div class="final__bg" aria-hidden="true">
+        <video
+          class="final__video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        >
+          <source src="./assets/Leve_natural_flores_ipe_brisa_202607100545.mp4" type="video/mp4" />
+        </video>
+        <div class="final__overlay"></div>
+      </div>
+      <div class="final__spline-stage" id="final-spline-stage" aria-hidden="true">
+        <div class="final__spline-parallax" id="final-spline-parallax">
+          <spline-viewer
+            id="final-spline"
+            class="final__spline"
+            url="https://prod.spline.design/loui1IebvKrHWunE/scene.splinecode"
+          ></spline-viewer>
+        </div>
+      </div>
+      <div class="final__content">
+        <p class="section-kicker">let's begin</p>
+        <h2 class="final__title" aria-label="BUILD SOMETHING REMEMBERED">
+          <span class="word" data-reveal-style="draw"><span class="word__inner">BUILD</span></span>
+          <span class="word" data-reveal-style="explode"><span class="word__inner">SOMETHING</span></span>
+          <span class="word" data-reveal-style="crack"><span class="word__inner">REMEMBERED</span></span>
+        </h2>
+        <form class="contact-form" action="#" method="post">
+          <label class="field"><span>name</span><input type="text" name="name" autocomplete="name" required /></label>
+          <label class="field"><span>email</span><input type="email" name="email" autocomplete="email" required /></label>
+          <label class="field field--full"><span>what should we build?</span><textarea name="brief" rows="3" required></textarea></label>
+          <button class="btn btn--primary" type="submit" data-magnetic data-cursor="enter">Begin the conversation</button>
+        </form>
+        <p class="final__meta">
+          Aurora Motion Studio &middot; remote / Lisbon / São Paulo &middot;
+          <a href="mailto:studio@aurora.example" data-magnetic>studio@aurora.example</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <p>&copy; 2026 Aurora Motion Studio. Designed in motion, shipped in motion.</p>
+  </footer>
+
+  <!-- Styles + scripts -->
+  <link rel="stylesheet" href="./src/styles/global.css" />
+  <link rel="stylesheet" href="./src/styles/hero.css" />
+  <link rel="stylesheet" href="./src/styles/sections.css" />
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

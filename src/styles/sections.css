@@ -1,0 +1,854 @@
+/* ============================================================
+   SECTIONS 02–07 — Sections CSS
+   Impeccable components + Awwwards Motion Architect patterns
+   ============================================================ */
+
+/* ============================================================
+   SECTION 02 — HORIZONTAL GALLERY (Tier 2-3)
+   Desktop: pinned at 100vh — intro + cards ALWAYS fully in view.
+   Colour scheme is driven by CSS vars set per active card (JS).
+   ============================================================ */
+.section--gallery {
+  --g-bg: #08080c;
+  --g-bg2: #0c0a18;
+  --g-card: rgba(246, 246, 250, 0.04);
+  --g-card-border: rgba(246, 246, 250, 0.12);
+  --g-media: linear-gradient(145deg, rgba(139,92,246,0.18), rgba(0,212,255,0.1));
+  --g-accent: #8b5cf6;
+  --g-title: #f6f6fa;
+  --g-text: rgba(246, 246, 250, 0.94);
+  --g-muted: rgba(246, 246, 250, 0.82);
+  --g-tag-border: rgba(246, 246, 250, 0.18);
+  --g-number: rgba(246, 246, 250, 0.16);
+  --g1: rgba(139,92,246,0.18);
+  --g2: rgba(0,212,255,0.12);
+
+  flex-direction: column;
+  justify-content: flex-start;
+  /* Lock to viewport during pin — nothing spills below the fold */
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  padding: clamp(72px, 9vh, 96px) 0 clamp(20px, 3vh, 36px);
+  position: relative;
+  overflow: hidden;
+  background-color: var(--g-bg);
+  transition: background-color 0.45s var(--ease-out-expo);
+  box-sizing: border-box;
+}
+.gallery__bg-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 1;
+  background:
+    radial-gradient(ellipse at 18% 28%, var(--g1), transparent 52%),
+    radial-gradient(ellipse at 82% 72%, var(--g2), transparent 55%),
+    linear-gradient(135deg, var(--g-bg), var(--g-bg2));
+  will-change: background, opacity;
+  transition: background 0.55s var(--ease-out-expo);
+}
+/* L→R wipe layer painted by JS with the destination scheme */
+.gallery__wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  will-change: clip-path, opacity;
+}
+.gallery__intro,
+.gallery__track {
+  position: relative;
+  z-index: 1;
+}
+.gallery__intro {
+  flex: 0 0 auto;
+  padding: 0 clamp(20px, 6vw, 120px);
+  margin-bottom: clamp(16px, 2.5vh, 28px);
+  max-width: 60ch;
+}
+.section--gallery .section-kicker {
+  color: var(--g-accent);
+  margin-bottom: clamp(6px, 1vh, 12px);
+  transition: color 0.45s var(--ease-out-expo);
+}
+.section--gallery .section-title {
+  color: var(--g-title);
+  margin-bottom: clamp(8px, 1.2vh, 16px);
+  font-size: clamp(1.35rem, 3.2vw, 2.75rem);
+  transition: color 0.45s var(--ease-out-expo);
+}
+.section--gallery .section-title .accent {
+  color: var(--g-accent);
+  transition: color 0.45s var(--ease-out-expo);
+}
+.section--gallery .section-copy {
+  color: var(--g-text);
+  margin-bottom: clamp(8px, 1.2vh, 14px);
+  font-size: clamp(0.9rem, 1vw, 1.05rem);
+  max-width: 52ch;
+  transition: color 0.45s var(--ease-out-expo);
+}
+.section--gallery .section-copy:last-child {
+  margin-bottom: 0;
+}
+.gallery__intro .section-copy--tight {
+  opacity: 0.95;
+}
+.gallery__track {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(16px, 2.2vw, 36px);
+  padding: 0 clamp(20px, 6vw, 120px);
+  /* Bottom breathing room so last line of text never clips */
+  padding-bottom: clamp(8px, 1.5vh, 16px);
+  width: max-content;
+  /* Fill remaining viewport under the intro */
+  flex: 1 1 auto;
+  min-height: 0;
+  will-change: transform;
+}
+.glass-card {
+  flex: 0 0 auto;
+  /* Width scales with viewport; height is constrained by track */
+  width: clamp(260px, 28vw, 400px);
+  /* Critical: never force taller than remaining viewport band */
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  background: var(--g-card);
+  border: 1px solid var(--g-card-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /* Isolate 3D tilt so rotateX never paints outside the pin viewport */
+  transform: translateZ(0);
+  transition:
+    border-color 0.45s var(--ease-out-expo),
+    background-color 0.45s var(--ease-out-expo),
+    box-shadow 0.4s var(--ease-out-quart);
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+.glass-card:hover {
+  border-color: var(--g-accent);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4);
+}
+.card__media {
+  position: relative;
+  width: 100%;
+  /* Cap media so body text always fits below on desktop */
+  flex: 0 0 auto;
+  height: clamp(120px, 22vh, 200px);
+  max-height: 42%;
+  overflow: hidden;
+  background: var(--g-media);
+  transition: background 0.45s var(--ease-out-expo);
+}
+.card__media-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  color: var(--g-number);
+  letter-spacing: -0.04em;
+  transition: color 0.45s var(--ease-out-expo);
+}
+.card__body {
+  padding: clamp(14px, 1.8vh, 24px) clamp(16px, 2vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1vh, 12px);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.card__title {
+  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--g-title);
+  transition: color 0.45s var(--ease-out-expo);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+}
+.card__text {
+  font-size: clamp(0.8125rem, 0.95vw, 0.95rem);
+  color: var(--g-text);
+  line-height: 1.5;
+  max-width: 46ch;
+  margin: 0;
+  /* Clamp long blurbs so tags stay visible */
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.45s var(--ease-out-expo);
+  opacity: 1;
+}
+.card__tags {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0;
+  display: flex;
+  gap: var(--sp-xs);
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+}
+.card__tags li {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border: 1px solid var(--g-tag-border);
+  border-radius: var(--radius-pill);
+  color: var(--g-muted);
+  transition: color 0.45s var(--ease-out-expo), border-color 0.45s var(--ease-out-expo);
+}
+
+/* Short desktop viewports — tighten further */
+@media (max-height: 780px) {
+  .section--gallery {
+    padding: 68px 0 16px;
+  }
+  .gallery__intro {
+    margin-bottom: 12px;
+  }
+  .section--gallery .section-title {
+    font-size: clamp(1.2rem, 2.8vw, 2rem);
+  }
+  .card__media {
+    height: clamp(100px, 18vh, 150px);
+  }
+  .card__text {
+    -webkit-line-clamp: 2;
+  }
+}
+
+/* ============================================================
+   SECTION 03 — KINETIC TYPOGRAPHY (Tier 2)
+   ============================================================ */
+.section--kinetic {
+  min-height: 100vh;
+  height: 100vh;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  background: #000;
+}
+.kinetic__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  /* No screen blend — keeps word colours intact over the field */
+  opacity: 0.68;
+  mix-blend-mode: normal;
+}
+.kinetic__kicker {
+  position: absolute;
+  top: clamp(72px, 11vh, 110px);
+  left: clamp(16px, 5vw, 120px);
+  z-index: 3;
+  margin: 0;
+  font-size: clamp(0.7rem, 0.85vw, 0.8125rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ff8ab8;
+  text-shadow:
+    0 0 20px rgba(0, 0, 0, 0.9),
+    0 2px 12px rgba(0, 0, 0, 0.85);
+}
+.kinetic__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  /* Words are absolutely centered by GSAP (left/top 50% + x/yPercent -50) */
+}
+.kinetic__word {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.5rem, 14vw, 12rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-align: center;
+  margin: 0;
+  padding: 0 0.08em;
+  white-space: nowrap;
+  will-change: transform, opacity, filter, clip-path;
+  /* Solid colours + heavy shadow — readable over any shader tone */
+  -webkit-text-stroke: 0;
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 2px rgba(0, 0, 0, 1),
+    0 2px 8px rgba(0, 0, 0, 0.95),
+    0 8px 32px rgba(0, 0, 0, 0.75),
+    0 0 40px rgba(0, 0, 0, 0.55);
+}
+/* No mix-blend-mode:screen — that washed words out on bright frames */
+.kinetic__word:nth-of-type(1) { color: #ff4da6; }
+.kinetic__word:nth-of-type(2) { color: #ffffff; }
+.kinetic__word:nth-of-type(3) { color: #5cecff; }
+.kinetic__word:nth-of-type(4) { color: #b794ff; }
+.kinetic__word:nth-of-type(5) { color: #f6f6fa; }
+.kinetic__word:nth-of-type(6) { color: #6dff4a; }
+.kinetic__word:nth-of-type(7) { color: #ff8a5c; }
+.kinetic__word:nth-of-type(8) { color: #3de0ff; }
+
+
+/* ============================================================
+   SECTION 04 — FLOATING OBJECTS (Tier 2-3)
+   Layers (bottom → top): starfield · three.js · 2D shapes · copy
+   ============================================================ */
+.section--objects {
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+  background: #05040c;
+}
+.objects__content {
+  position: relative;
+  z-index: 4;
+  max-width: min(36rem, 100%);
+  margin-bottom: clamp(12px, 3vh, 28px);
+  pointer-events: none;
+}
+.objects__content .section-title {
+  max-width: 16ch;
+}
+/* Stars — furthest back */
+.objects__stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+/* Three.js mid-layer — below 2D primitives */
+.objects__three {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+  opacity: 0.85;
+  mix-blend-mode: screen;
+}
+/* 2D interactive primitives — on top of three */
+.objects__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  cursor: none;
+  touch-action: none;
+  display: block;
+}
+.objects__legend {
+  position: absolute;
+  bottom: clamp(20px, 4vw, 48px);
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: var(--sp-md);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(246,246,250,0.7);
+  z-index: 4;
+  flex-wrap: wrap;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* ============================================================
+   SECTION 05 — COLOR EXPLOSION — Aurora shader (Tier 4, WebGL)
+   ============================================================ */
+.section--color {
+  min-height: 100vh;
+  align-items: stretch;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+.aurora__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+  /* Full-canvas WebGL takeover — DOM content overlaid for accessibility */
+}
+.aurora__overlay {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 4px;
+  padding: clamp(80px, 12vh, 160px) clamp(20px, 6vw, 120px) clamp(80px, 12vh, 140px);
+  /* Soft scrim so multi-paragraph copy stays AA-readable */
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.15) 35%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+.section-title--huge {
+  font-size: clamp(2.5rem, 10vw, 8rem);
+  line-height: 0.95;
+  max-width: 16ch;
+}
+.liquid-accent {
+  background: linear-gradient(135deg, var(--aurora-1), var(--aurora-2), var(--aurora-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  /* NOTE: this is the ONE approved use of background-clip:text — it materially
+     distinguishes "the color is liquid" from the rest of the section. Aurora
+     system rule: never elsewhere. */
+}
+.section-copy--light {
+  color: rgba(246, 246, 250, 0.94);
+  max-width: min(50ch, 100%);
+}
+
+/* ============================================================
+   SECTION 06 — INFINITE MARQUEE (Tier 1)
+   Structure (built in JS):
+     .marquee > .marquee__inner > .marquee__unit × 2
+   Each unit is ≥ viewport width; inner translates by exactly
+   one unit width for a seamless join.
+   ============================================================ */
+.section--marquee {
+  min-height: 100vh;
+  min-height: 100dvh;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(16px, 2.5vh, 32px);
+  padding: clamp(64px, 10vh, 120px) 0;
+  overflow: hidden;
+  position: relative;
+}
+.marquee__intro {
+  width: min(92%, 40rem);
+  margin: 0 auto clamp(8px, 1.5vh, 16px);
+  z-index: 2;
+}
+.marquee__intro .section-title {
+  max-width: 16ch;
+}
+.marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0;
+  /* No transform here — GSAP owns .marquee__inner only */
+}
+.marquee__inner {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.marquee__unit {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.marquee__phrase,
+.marquee__track {
+  display: inline-block;
+  flex: 0 0 auto;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3rem, 12vw, 12rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--paper);
+  white-space: nowrap;
+  padding-right: 0.15em;
+}
+/* Second row (former marquee--alt) — quieter counter strip */
+#marquee-2 .marquee__phrase,
+#marquee-2 .marquee__track {
+  color: rgba(246, 246, 250, 0.32);
+}
+.marquee__copy {
+  text-align: center;
+  width: min(100%, 48rem);
+  margin: clamp(12px, 2vh, 24px) auto 0;
+  padding: 0 clamp(16px, 5vw, 120px);
+  color: rgba(246, 246, 250, 0.92);
+  font-size: clamp(0.95rem, 1.05vw, 1.0625rem);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================================
+   SECTION 07 — FEATURE CARDS (Tier 1-2)
+   ============================================================ */
+.section--features {
+  min-height: 100vh;
+  min-height: 100dvh;
+  justify-content: flex-start;
+  gap: clamp(28px, 5vw, 64px);
+}
+.features__intro {
+  position: relative;
+  z-index: 1;
+  max-width: min(48rem, 100%);
+}
+.features__intro .section-title {
+  max-width: 18ch;
+}
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(16px, 2.5vw, 36px);
+  width: 100%;
+  max-width: 1400px;
+}
+@media (min-width: 1100px) {
+  .features__grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 700px) {
+  .features__grid { grid-template-columns: 1fr; }
+}
+
+.feature-card {
+  background: rgba(246, 246, 250, 0.03);
+  border: var(--hairline);
+  border-radius: var(--radius-card);
+  padding: clamp(24px, 3vw, 40px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+  min-height: 280px;
+  transition: border-color 0.3s var(--ease-out-quart), background-color 0.3s var(--ease-out-quart);
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+.feature-card:hover {
+  background: rgba(246, 246, 250, 0.06);
+  border-color: rgba(246,246,250,0.22);
+}
+.feature-card__icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--section-accent);
+}
+.feature-card__icon svg {
+  width: 100%; height: 100%;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+}
+.feature-card h3 {
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: #f6f6fa;
+}
+.feature-card p {
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  color: rgba(246, 246, 250, 0.9);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ============================================================
+   Aurora subtitle — left-border accent card with glow overlay
+   ============================================================ */
+.aurora__sub {
+  font-size: clamp(1rem, 1.8vw, 1.625rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: rgba(246,246,250,0.9);
+  line-height: 1.3;
+  max-width: 36ch;
+  text-wrap: balance;
+  padding-left: clamp(10px, 1.5vw, 20px);
+  border-left: 2px solid rgba(236,72,153,0.7);
+  position: relative;
+  /* Subtle drift on scroll — slower than the background for parallax depth */
+}
+.aurora__sub::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+    rgba(99,102,241,0.09),
+    rgba(236,72,153,0.07),
+    rgba(34,211,238,0.06));
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ============================================================
+   Section 07 — live colorful background
+   ============================================================ */
+.section--features {
+  position: relative;
+  overflow: hidden;
+}
+.features__bg-layers {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.features__bg-glow {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(ellipse at 15% 30%, rgba(57,255,20,0.10), transparent 45%),
+    radial-gradient(ellipse at 85% 60%, rgba(0,212,255,0.12), transparent 50%),
+    radial-gradient(ellipse at 50% 85%, rgba(139,92,246,0.09), transparent 55%),
+    radial-gradient(ellipse at 35% 15%, rgba(255,45,146,0.08), transparent 45%),
+    linear-gradient(160deg, #08080c 0%, #0a0c18 50%, #060814 100%);
+  animation: features-glow-shift 8s ease-in-out infinite alternate;
+  transition: opacity 0.6s ease;
+}
+@keyframes features-glow-shift {
+  0%   {
+    filter: hue-rotate(0deg) brightness(1);
+    transform: scale(1.0);
+  }
+  33%  {
+    filter: hue-rotate(18deg) brightness(1.08);
+    transform: scale(1.02);
+  }
+  66%  {
+    filter: hue-rotate(-12deg) brightness(1.05);
+    transform: scale(0.99);
+  }
+  100% {
+    filter: hue-rotate(8deg) brightness(1.1);
+    transform: scale(1.01);
+  }
+}
+.section--features > .features__bg-layers + * {
+  position: relative;
+  z-index: 1;
+}
+.section--features .section-kicker,
+.section--features .section-title,
+.section--features .features__intro,
+.section--features .features__grid {
+  position: relative;
+  z-index: 1;
+}
+
+/* Aurora overlay text legibility */
+.aurora__overlay {
+  max-width: 100%;
+}
+.aurora__overlay .section-title--huge {
+  text-shadow:
+    0 2px 24px rgba(0, 0, 0, 0.65),
+    0 0 40px rgba(0, 0, 0, 0.4);
+}
+.aurora__overlay .section-copy {
+  max-width: min(48ch, 100%);
+}
+
+/* ============================================================
+   RESPONSIVE — sections 02–07
+   ============================================================ */
+@media (max-width: 1024px) {
+  .section--gallery {
+    padding: 68px 0 20px;
+  }
+  .gallery__intro {
+    padding: 0 clamp(16px, 4vw, 48px);
+  }
+  .gallery__track {
+    padding: 0 clamp(16px, 4vw, 48px) 12px;
+  }
+  .glass-card {
+    width: clamp(240px, 38vw, 340px);
+  }
+  .objects__content {
+    max-width: min(100%, 34rem);
+  }
+  .final__spline-stage {
+    width: min(52%, 420px);
+    height: min(55%, 480px);
+  }
+}
+
+@media (max-width: 768px) {
+  .section--gallery {
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 60px 0 12px;
+  }
+  .gallery__intro {
+    padding: 0 16px;
+    margin-bottom: 12px;
+  }
+  .gallery__intro .section-copy--tight {
+    display: none; /* keep intro compact so cards fit */
+  }
+  .gallery__track {
+    padding: 0 16px 10px;
+    gap: 14px;
+  }
+  .glass-card {
+    min-height: 0;
+    height: 100%;
+    width: clamp(250px, 78vw, 320px);
+  }
+  .card__media {
+    height: clamp(100px, 18vh, 150px);
+  }
+  .card__text {
+    -webkit-line-clamp: 3;
+  }
+
+  .section--kinetic {
+    height: 100dvh;
+  }
+  .kinetic__word {
+    font-size: clamp(2.25rem, 16vw, 5.5rem);
+    max-width: 96vw;
+    white-space: nowrap;
+  }
+  .kinetic__kicker {
+    left: 16px;
+    top: 64px;
+  }
+
+  .section--objects {
+    min-height: 100dvh;
+    padding-top: 64px;
+    padding-bottom: 72px;
+  }
+  .objects__content {
+    margin-inline: 0;
+  }
+  .objects__content .section-list {
+    display: none; /* keep hero copy; details on tablet+ */
+  }
+  .objects__legend {
+    gap: 12px;
+    font-size: 0.625rem;
+  }
+
+  .aurora__overlay {
+    padding: clamp(56px, 10vh, 100px) 16px clamp(64px, 10vh, 100px);
+    justify-content: flex-end;
+  }
+  .section-title--huge {
+    font-size: clamp(2rem, 9vw, 3.5rem);
+  }
+  .aurora__overlay .section-copy--tight {
+    display: none;
+  }
+
+  .section--marquee {
+    min-height: auto;
+    padding: 64px 0 56px;
+  }
+  .marquee__phrase,
+  .marquee__track {
+    font-size: clamp(2.25rem, 14vw, 5rem);
+  }
+  .marquee__intro .section-copy {
+    font-size: 0.975rem;
+  }
+
+  .section--features {
+    min-height: auto;
+    gap: 28px;
+  }
+  .feature-card {
+    min-height: 0;
+    padding: 22px 20px;
+  }
+
+  .section--final .final__content {
+    padding: 88px 16px 48px;
+  }
+  .final__spline-stage {
+    width: 72%;
+    height: 36%;
+    opacity: 0.95;
+  }
+  .contact-form {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery__intro .section-copy {
+    font-size: 0.9rem;
+  }
+  .glass-card {
+    width: min(86vw, 300px);
+  }
+  .kinetic__word {
+    font-size: clamp(2rem, 15vw, 3.5rem);
+  }
+  .objects__legend span:nth-child(n + 3) {
+    display: none;
+  }
+  .section-title--huge {
+    font-size: clamp(1.85rem, 10vw, 2.75rem);
+  }
+  .feature-card h3 {
+    font-size: 1.1rem;
+  }
+  .final__title {
+    font-size: clamp(1.85rem, 12vw, 3rem);
+  }
+}
+
+/* Prefer reduced data / touch: simplify expensive filters */
+@media (hover: none) {
+  .text-panel {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(0, 0, 0, 0.62);
+  }
+  body {
+    cursor: auto;
+  }
+}
